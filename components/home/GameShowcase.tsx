@@ -18,7 +18,7 @@ export function GameShowcase() {
           className="font-display text-4xl text-text-primary mb-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 0.6 }}
         >
           L&apos;univers de Kilira
@@ -31,7 +31,7 @@ export function GameShowcase() {
               key={name}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
             >
               <Card

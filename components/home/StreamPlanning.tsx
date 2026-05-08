@@ -16,7 +16,7 @@ export function StreamPlanning() {
           className="font-display text-4xl text-text-primary mb-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 0.6 }}
         >
           Planning des streams
@@ -29,7 +29,7 @@ export function StreamPlanning() {
               key={day}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <Card className="p-6 hover:border-accent-red/30 transition-colors duration-300">

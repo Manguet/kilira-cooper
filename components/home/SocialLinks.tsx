@@ -17,7 +17,7 @@ export function SocialLinks() {
           className="font-display text-4xl text-text-primary mb-10 text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.1 }}
           transition={{ duration: 0.6 }}
         >
           Retrouve Kilira partout
@@ -33,7 +33,7 @@ export function SocialLinks() {
               className="flex flex-col items-center gap-1 px-8 py-4 border border-white/5 hover:border-white/20 transition-colors duration-300 rounded-sm min-w-[120px]"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
             >
               <span className="text-text-primary font-medium">{name}</span>
