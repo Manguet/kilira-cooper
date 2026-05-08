@@ -1,7 +1,7 @@
 import { type ButtonHTMLAttributes } from 'react'
 import Link from 'next/link'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'href'> {
   variant?: 'primary' | 'outline'
   href?: string
 }
