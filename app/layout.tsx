@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import '@/styles/globals.css'
+import { Header } from '@/components/layout/Header'
+import { Footer } from '@/components/layout/Footer'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${cormorant.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body className="bg-bg-primary text-text-primary font-body antialiased">
-        {children}
+        <Header />
+        <main className="pt-14">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   )
