@@ -9,7 +9,7 @@ export interface TwitchStatus {
 export interface YoutubeVideo {
   id: string
   title: string
-  thumbnailUrl: string
+  thumbnailUrl: string | null
   publishedAt: string
   url: string
 }

@@ -26,4 +26,19 @@ describe('parseYoutubeResponse', () => {
   it('returns empty array when items missing', () => {
     expect(parseYoutubeResponse({ items: [] })).toEqual([])
   })
+
+  it('falls back to default thumbnail when high is absent', () => {
+    const raw = {
+      items: [{
+        id: { videoId: 'xyz789' },
+        snippet: {
+          title: 'Test video',
+          publishedAt: '2024-01-01T00:00:00Z',
+          thumbnails: { default: { url: 'https://i.ytimg.com/vi/xyz789/default.jpg' } },
+        },
+      }],
+    }
+    const result = parseYoutubeResponse(raw)
+    expect(result[0].thumbnailUrl).toBe('https://i.ytimg.com/vi/xyz789/default.jpg')
+  })
 })

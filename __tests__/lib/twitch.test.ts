@@ -24,4 +24,18 @@ describe('parseTwitchResponse', () => {
     expect(result.title).toBeNull()
     expect(result.gameName).toBeNull()
   })
+
+  it('handles missing thumbnail_url gracefully', () => {
+    const raw = {
+      data: [{
+        title: 'Stream en cours',
+        game_name: 'Minecraft',
+        thumbnail_url: null,
+        viewer_count: 100,
+      }],
+    }
+    const result = parseTwitchResponse(raw)
+    expect(result.isLive).toBe(true)
+    expect(result.thumbnailUrl).toBeNull()
+  })
 })
