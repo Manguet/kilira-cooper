@@ -1,7 +1,9 @@
-export default function Home() {
+import { HeroSection } from '@/components/home/HeroSection'
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="font-display text-4xl text-text-primary">Kilira Cooper</p>
-    </main>
+    <>
+      <HeroSection />
+    </>
   )
 }
