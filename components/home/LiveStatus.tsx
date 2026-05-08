@@ -32,6 +32,7 @@ export function LiveStatus() {
                 <img
                   src={status.thumbnailUrl}
                   alt="Stream en cours"
+                  loading="eager"
                   className="w-full sm:w-64 rounded-sm object-cover aspect-video"
                 />
               )}
