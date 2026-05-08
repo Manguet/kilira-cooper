@@ -1,6 +1,7 @@
 import { HeroSection } from '@/components/home/HeroSection'
 import { LiveStatus } from '@/components/home/LiveStatus'
 import { StreamPlanning } from '@/components/home/StreamPlanning'
+import { VideoGrid } from '@/components/home/VideoGrid'
 
 export default function HomePage() {
   return (
@@ -8,6 +9,7 @@ export default function HomePage() {
       <HeroSection />
       <LiveStatus />
       <StreamPlanning />
+      <VideoGrid />
     </>
   )
 }
