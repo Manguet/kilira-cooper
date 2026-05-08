@@ -5,7 +5,7 @@ import Link from 'next/link'
 import type { YoutubeVideo } from '@/lib/types'
 
 export function VideoGrid() {
-  const [videos, setVideos] = useState<YoutubeVideo[]>([])
+  const [videos, setVideos] = useState<YoutubeVideo[] | null>(null)
 
   useEffect(() => {
     fetch('/api/youtube')
@@ -14,7 +14,7 @@ export function VideoGrid() {
       .catch(() => {})
   }, [])
 
-  if (videos.length === 0) return null
+  if (!videos || videos.length === 0) return null
 
   return (
     <section className="py-16 px-6">

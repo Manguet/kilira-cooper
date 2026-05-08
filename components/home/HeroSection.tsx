@@ -1,30 +1,53 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 
+interface Particle {
+  width: number
+  height: number
+  left: string
+  top: string
+  animX: number
+  animY: number
+  duration: number
+}
+
+function generateParticles(count: number): Particle[] {
+  return Array.from({ length: count }, () => ({
+    width: Math.random() * 300 + 50,
+    height: Math.random() * 300 + 50,
+    left: `${Math.random() * 100}%`,
+    top: `${Math.random() * 100}%`,
+    animX: Math.random() * 40 - 20,
+    animY: Math.random() * 40 - 20,
+    duration: Math.random() * 8 + 6,
+  }))
+}
+
 export function HeroSection() {
+  const [particles, setParticles] = useState<Particle[]>([])
+
+  useEffect(() => {
+    setParticles(generateParticles(20))
+  }, [])
+
   return (
     <section className="relative min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden">
       {/* Animated fog/particle background */}
-      <div className="absolute inset-0 bg-gradient-radial from-accent-purple/10 via-transparent to-transparent" />
       <div className="absolute inset-0">
-        {Array.from({ length: 20 }).map((_, i) => (
+        {particles.map((p, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full bg-accent-red/5"
-            style={{
-              width: Math.random() * 300 + 50,
-              height: Math.random() * 300 + 50,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
+            style={{ width: p.width, height: p.height, left: p.left, top: p.top }}
             animate={{
-              x: [0, Math.random() * 40 - 20],
-              y: [0, Math.random() * 40 - 20],
+              x: [0, p.animX],
+              y: [0, p.animY],
               opacity: [0.03, 0.08, 0.03],
             }}
             transition={{
-              duration: Math.random() * 8 + 6,
+              duration: p.duration,
               repeat: Infinity,
               repeatType: 'reverse',
               ease: 'easeInOut',
