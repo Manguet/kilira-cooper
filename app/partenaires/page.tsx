@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { RevealText } from '@/components/ui/RevealText'
 
 const STATS = [
   { platform: 'YouTube', value: '1,25M', label: 'abonnés' },
@@ -19,17 +20,27 @@ const FORMATS = [
 export default function PartenairesPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="text-text-secondary text-xs font-mono tracking-widest uppercase mb-4">Collaborations</p>
-        <h1 className="font-display text-6xl text-text-primary mb-4">Partenaires</h1>
-        <p className="text-text-secondary text-lg mb-16 max-w-xl">
+      <div>
+        <motion.p
+          className="text-text-secondary text-xs font-mono tracking-widest uppercase mb-4"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          Collaborations
+        </motion.p>
+        <h1 className="font-display text-6xl text-text-primary mb-4">
+          <RevealText text="Partenaires" delay={0.25} />
+        </h1>
+        <motion.p
+          className="text-text-secondary text-lg mb-16 max-w-xl"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.85 }}
+        >
           Kilira crée du contenu horreur depuis 2013. Une audience fidèle, engagée, et passionnée.
-        </p>
-      </motion.div>
+        </motion.p>
+      </div>
 
       {/* Stats */}
       <section className="mb-20">

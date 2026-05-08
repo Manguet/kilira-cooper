@@ -13,3 +13,13 @@ export interface YoutubeVideo {
   publishedAt: string
   url: string
 }
+
+export interface TwitchVod {
+  id: string
+  title: string
+  url: string
+  thumbnailUrl: string | null
+  duration: string
+  publishedAt: string
+  viewCount: number
+}

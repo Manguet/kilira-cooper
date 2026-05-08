@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { parseYoutubeResponse } from '@/lib/youtube'
+import type { NextRequest } from 'next/server'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const channelId = process.env.KILIRA_YOUTUBE_CHANNEL_ID
     const apiKey = process.env.YOUTUBE_API_KEY
@@ -11,13 +12,20 @@ export async function GET() {
       }
       return NextResponse.json([], { status: 503 })
     }
+
+    const { searchParams } = request.nextUrl
+    const q = searchParams.get('q')
+    const maxResults = searchParams.get('maxResults') ?? (q ? '12' : '6')
+
     const url = new URL('https://www.googleapis.com/youtube/v3/search')
     url.searchParams.set('channelId', channelId)
     url.searchParams.set('order', 'date')
-    url.searchParams.set('maxResults', '6')
+    url.searchParams.set('maxResults', maxResults)
     url.searchParams.set('part', 'snippet')
     url.searchParams.set('type', 'video')
     url.searchParams.set('key', apiKey)
+    if (q) url.searchParams.set('q', q)
+
     const res = await fetch(url.toString())
     if (!res.ok) throw new Error(`YouTube API error: ${res.status}`)
     const raw = await res.json()

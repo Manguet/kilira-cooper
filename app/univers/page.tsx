@@ -1,6 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
+import { RevealText } from '@/components/ui/RevealText'
 
 const GAMES = [
   {
@@ -43,17 +44,27 @@ const GAMES = [
 export default function UniversPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-24">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <p className="text-text-secondary text-xs font-mono tracking-widest uppercase mb-4">Jeux phares</p>
-        <h1 className="font-display text-6xl text-text-primary mb-4">L&apos;univers de Kilira</h1>
-        <p className="text-text-secondary text-lg mb-16 max-w-xl">
+      <div>
+        <motion.p
+          className="text-text-secondary text-xs font-mono tracking-widest uppercase mb-4"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          Jeux phares
+        </motion.p>
+        <h1 className="font-display text-6xl text-text-primary mb-4">
+          <RevealText text="L'univers de Kilira" delay={0.25} stagger={0.035} />
+        </h1>
+        <motion.p
+          className="text-text-secondary text-lg mb-16 max-w-xl"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 1.1 }}
+        >
           Les séries qui définissent le canal. Plonge dans chaque univers.
-        </p>
-      </motion.div>
+        </motion.p>
+      </div>
 
       <div className="flex flex-col gap-px border border-white/5">
         {GAMES.map(({ name, tagline, description, accentColor, playlistUrl }, i) => (

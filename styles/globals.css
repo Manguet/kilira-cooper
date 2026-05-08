@@ -29,3 +29,121 @@ html {
 * {
   box-sizing: border-box;
 }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B0E1A;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a81020;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #8B0E1A #0A0606;
+}
+
+/* ── Glitch text ────────────────────────────────────────────── */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+
+/* Couche rouge — décale à gauche, slices hautes */
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #c0363f;
+  animation: glitch-before 6s steps(1) infinite;
+  animation-delay: 1.6s;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+/* Couche bleue-grise — décale à droite, slices basses */
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #7ab8c4;
+  animation: glitch-after 6s steps(1) infinite;
+  animation-delay: 1.6s;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+
+@keyframes glitch-before {
+  0%, 100% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transform: translate(0);
+  }
+  /* Burst 1 */
+  2%  { clip-path: polygon(0 10%, 100% 10%, 100% 28%, 0 28%); transform: translate(-5px, 0); }
+  4%  { clip-path: polygon(0 55%, 100% 55%, 100% 68%, 0 68%); transform: translate(-3px, 1px); }
+  6%  { clip-path: polygon(0 0,   100% 0,   100% 15%, 0 15%); transform: translate(-6px, 0); }
+  8%  { clip-path: polygon(0 75%, 100% 75%, 100% 90%, 0 90%); transform: translate(-4px, -1px); }
+  10% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transform: translate(0); }
+}
+
+@keyframes glitch-after {
+  0%, 100% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transform: translate(0);
+  }
+  /* Burst 1 — légèrement décalé du before */
+  3%  { clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%); transform: translate(5px, 0); }
+  5%  { clip-path: polygon(0 0,   100% 0,   100% 20%, 0 20%); transform: translate(3px, -1px); }
+  7%  { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translate(6px, 1px); }
+  9%  { clip-path: polygon(0 40%, 100% 40%, 100% 55%, 0 55%); transform: translate(4px, 0); }
+  11% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transform: translate(0); }
+}
+
+/* ── Grain de film ─────────────────────────────────────────── */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: grain-shift 0.8s steps(2) infinite;
+  will-change: transform;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0,    0)    }
+  25%  { transform: translate(-8%,  6%)   }
+  50%  { transform: translate(5%,  -9%)   }
+  75%  { transform: translate(-4%,  3%)   }
+  100% { transform: translate(7%,  -5%)   }
+}
+
+/* ── Vignette ───────────────────────────────────────────────── */
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    transparent 30%,
+    rgba(10, 6, 6, 0.55) 80%,
+    rgba(10, 6, 6, 0.85) 100%
+  );
+}

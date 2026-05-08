@@ -5,6 +5,8 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { SmoothScroll } from '@/components/layout/SmoothScroll'
 import { PageTransition } from '@/components/layout/PageTransition'
+import { GrainOverlay } from '@/components/ui/GrainOverlay'
+import { LightningOverlay } from '@/components/ui/LightningOverlay'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -36,6 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${cormorant.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body className="bg-bg-primary text-text-primary font-body antialiased">
+        <GrainOverlay />
+        <LightningOverlay />
         <SmoothScroll>
           <Header />
           <main className="pt-14">

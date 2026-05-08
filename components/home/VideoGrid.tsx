@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { TiltCard } from '@/components/ui/TiltCard'
 import type { YoutubeVideo } from '@/lib/types'
 
 export function VideoGrid() {
@@ -34,11 +35,13 @@ export function VideoGrid() {
           {videos.map((video, i) => (
             <motion.div
               key={video.id}
+              className="relative"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.1 }}
               transition={{ duration: 0.5, delay: i * 0.07 }}
             >
+              <TiltCard>
               <Link href={video.url} target="_blank" rel="noopener noreferrer" className="group block">
                 <div className="relative overflow-hidden rounded-sm aspect-video mb-3">
                   {video.thumbnailUrl ? (
@@ -60,6 +63,7 @@ export function VideoGrid() {
                   {new Date(video.publishedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
               </Link>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

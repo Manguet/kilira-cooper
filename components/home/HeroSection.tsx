@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
+import { GlitchText } from '@/components/ui/GlitchText'
 
 interface Particle {
   width: number
@@ -73,7 +74,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4 }}
         >
-          Kilira
+          <GlitchText text="Kilira" />
           <br />
           <span className="text-accent-red">Cooper</span>
         </motion.h1>
